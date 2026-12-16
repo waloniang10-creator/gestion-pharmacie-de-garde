@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor Visiteur
+actor Administrateur
+actor Propriétaire
+actor Agent
+rectangle "Plateforme des pharmacies de garde" {
+ usecase "Consulter la garde" as UC1
+ usecase "Rechercher / consulter\nles pharmacies" as UC2
+ usecase "S'authentifier" as UC3
+ usecase "Ajouter une pharmacie" as UC4
+ usecase "Publier la garde\nhebdomadaire" as UC5
+ usecase "Créer un compte\npropriétaire / agent" as UC6
+ usecase "Ajouter un médicament\net sa quantité" as UC7
+ usecase "Consulter le stock\npar catégorie" as UC8
+}
+Visiteur --> UC1
+Visiteur --> UC2
+Administrateur --> UC4
+Administrateur --> UC5
+Administrateur --> UC6
+Propriétaire --> UC7
+Propriétaire --> UC8
+Agent --> UC8
+Administrateur --> UC3
+Propriétaire --> UC3
+Agent --> UC3
+UC4 .> UC3 : <<include>>
+UC5 .> UC3 : <<include>>
+UC6 .> UC3 : <<include>>
+UC7 .> UC3 : <<include>>
+UC8 .> UC3 : <<include>>
+@enduml

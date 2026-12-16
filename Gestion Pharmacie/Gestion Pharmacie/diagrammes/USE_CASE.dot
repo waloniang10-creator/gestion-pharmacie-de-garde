@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", label="UML — Diagramme de cas d'utilisation", labelloc=t, fontsize=22, fontname="Arial", compound=true];
+node [fontname="Arial", fontsize=10];
+edge [fontname="Arial", fontsize=9, color="#31445b"];
+Visiteur [shape=plaintext,label="👤 Visiteur"];
+Admin [shape=plaintext,label="👤 Administrateur"];
+Prop [shape=plaintext,label="👤 Propriétaire"];
+Agent [shape=plaintext,label="👤 Agent"];
+subgraph cluster_sys { label="Plateforme des pharmacies de garde"; color="#087f75"; style="rounded";
+garde [shape=ellipse,style=filled,fillcolor="#e9f7f3",label="Consulter la pharmacie\nde garde"];
+pharms [shape=ellipse,style=filled,fillcolor="#e9f7f3",label="Rechercher / consulter\nles pharmacies"];
+auth [shape=ellipse,style=filled,fillcolor="#fff4df",label="S'authentifier"];
+addph [shape=ellipse,style=filled,fillcolor="#e9f7f3",label="Ajouter une pharmacie"];
+pub [shape=ellipse,style=filled,fillcolor="#e9f7f3",label="Publier la garde\nhebdomadaire"];
+users [shape=ellipse,style=filled,fillcolor="#e9f7f3",label="Créer les comptes\npropriétaire / agent"];
+addmed [shape=ellipse,style=filled,fillcolor="#e9f7f3",label="Ajouter médicament\net quantité"];
+stock [shape=ellipse,style=filled,fillcolor="#e9f7f3",label="Consulter le stock\npar catégorie"];
+}
+Visiteur -> garde; Visiteur -> pharms; Admin -> addph; Admin -> pub; Admin -> users; Prop -> addmed; Prop -> stock; Agent -> stock;
+Admin -> auth [style=dashed,label="include"]; Prop -> auth [style=dashed,label="include"]; Agent -> auth [style=dashed,label="include"];
+}

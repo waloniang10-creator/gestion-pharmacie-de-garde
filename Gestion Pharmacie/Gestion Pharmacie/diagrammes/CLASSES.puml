@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Utilisateur {
+ +idUtilisateur: int
+ +nom: string
+ +prenom: string
+ +login: string
+ +motDePasse: string
+ +role: Role
+ +authentifier(): bool
+}
+enum Role { administrateur; proprietaire; agent }
+class Pharmacie {
+ +idPharmacie: int
+ +nom: string
+ +adresse: string
+ +telephone: string
+ +ajouter(): void
+ +rechercher(): list
+}
+class Medicament {
+ +idMedicament: int
+ +libelle: string
+ +prix: decimal
+}
+class Categorie {
+ +idCategorie: int
+ +libelle: string
+}
+class Stock {
+ +quantite: int
+ +mettreAJour(qte): void
+ +consulter(): int
+}
+class Garde {
+ +idGarde: int
+ +dateDebut: date
+ +dateFin: date
+ +publier(): void
+}
+Utilisateur --> Role
+Utilisateur "1 propriétaire" -- "1..*" Pharmacie : possède
+Pharmacie "1" -- "0..*" Utilisateur : emploie (agent)
+Categorie "1" -- "0..*" Medicament : classe
+Pharmacie "1" -- "0..*" Stock
+Medicament "1" -- "0..*" Stock
+Pharmacie "1" -- "0..*" Garde
+Utilisateur "1 administrateur" -- "0..*" Garde : publie
+@enduml

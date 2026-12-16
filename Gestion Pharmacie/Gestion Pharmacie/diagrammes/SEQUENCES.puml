@@ -1,0 +1,87 @@
+@startuml
+title Séquence — consulter la pharmacie de garde
+actor Visiteur
+boundary "Page d'accueil" as UI
+control "Service Garde" as S
+database PostgreSQL as DB
+Visiteur -> UI : ouvrirAccueil()
+UI -> S : obtenirGardeCourante()
+S -> DB : SELECT garde active + pharmacie
+DB --> S : pharmacie, dates, propriétaire
+S --> UI : résultat
+UI --> Visiteur : afficher pharmacie de garde
+@enduml
+
+@startuml
+title Séquence — authentification
+actor Utilisateur
+boundary "Page connexion" as UI
+control "Service Authentification" as Auth
+database PostgreSQL as DB
+Utilisateur -> UI : saisir login + mot de passe
+UI -> Auth : authentifier(login, motDePasse)
+Auth -> DB : rechercher utilisateur actif
+DB --> Auth : compte + hash + rôle
+Auth -> Auth : vérifier password_hash
+Auth --> UI : session + rôle
+UI --> Utilisateur : redirection selon rôle
+@enduml
+
+@startuml
+title Séquence — ajouter une pharmacie
+actor Administrateur
+boundary "Espace admin" as UI
+control "Gestion Pharmacie" as S
+database PostgreSQL as DB
+Administrateur -> UI : saisir nom, adresse, téléphone, propriétaire
+UI -> S : ajouterPharmacie(données)
+S -> DB : vérifier propriétaire
+S -> DB : INSERT pharmacie
+DB --> S : id pharmacie
+S --> UI : confirmation
+UI --> Administrateur : afficher succès
+@enduml
+
+@startuml
+title Séquence — publier la garde
+actor Administrateur
+boundary "Espace admin" as UI
+control "Service Garde" as S
+database PostgreSQL as DB
+Administrateur -> UI : choisir pharmacie et dates
+UI -> S : publierGarde()
+S -> DB : INSERT garde + id administrateur
+DB --> S : garde enregistrée
+S --> UI : confirmation
+UI --> Administrateur : garde publiée
+@enduml
+
+@startuml
+title Séquence — ajouter un médicament
+actor Propriétaire
+boundary "Espace propriétaire" as UI
+control "Service Stock" as S
+database PostgreSQL as DB
+Propriétaire -> UI : saisir médicament, catégorie, prix, quantité
+UI -> S : ajouterAuStock()
+S -> DB : créer / retrouver catégorie
+S -> DB : créer / retrouver médicament
+S -> DB : INSERT ou augmenter STOCK
+DB --> S : stock mis à jour
+S --> UI : confirmation
+UI --> Propriétaire : afficher le stock
+@enduml
+
+@startuml
+title Séquence — consulter le stock
+actor Agent
+boundary "Espace agent" as UI
+control "Service Stock" as S
+database PostgreSQL as DB
+Agent -> UI : choisir catégorie (ou toutes)
+UI -> S : consulterStock(pharmacie, catégorie)
+S -> DB : SELECT médicaments + quantités
+DB --> S : lignes de stock
+S --> UI : résultat
+UI --> Agent : afficher quantités disponibles
+@enduml

@@ -1,0 +1,13 @@
+:root{--navy:#102b4e;--teal:#087f75;--mint:#e9f7f3}
+body{background:#f5f8fb;color:#233247;min-height:100vh}
+.nav-pharma{background:linear-gradient(100deg,#102b4e,#087f75)}
+.hero{background:linear-gradient(120deg,#102b4e,#087f75);color:#fff;border-radius:24px;padding:3.5rem 2rem}
+.hero .badge{background:#ffffff22}
+.card{border:0;border-radius:18px;box-shadow:0 8px 28px #102b4e0c}
+.card-header{background:#fff;border-bottom:1px solid #edf1f5;font-weight:700}
+.btn-primary{background:#087f75;border-color:#087f75}.btn-primary:hover{background:#06675f;border-color:#06675f}
+.text-pharma{color:#087f75}.footer{background:#102b4e;color:#dbe8f2}
+.stat{background:var(--mint);border-radius:16px;padding:1.2rem}
+.table thead th{background:#eaf1f6;color:#102b4e}
+.form-control,.form-select{border-radius:10px;padding:.7rem}
+@media(max-width:576px){.hero{padding:2rem 1.2rem}.hero h1{font-size:1.8rem}}

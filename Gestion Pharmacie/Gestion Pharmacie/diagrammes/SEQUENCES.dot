@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", label="UML — Séquences des scénarios", labelloc=t, fontsize=22, fontname="Arial"];
+node [shape=box,style="rounded,filled",fillcolor="#eef6f7",color="#087f75",fontname="Arial",fontsize=10];
+edge [fontname="Arial",fontsize=9,color="#31445b"];
+a[label="Visiteur / Utilisateur / Admin / Propriétaire / Agent"];
+b[label="Interface web PHP"];
+c[label="Services métier"];
+d[label="Base PostgreSQL"];
+a->b[label="Action : consulter, se connecter, ajouter, publier"];
+b->c[label="Contrôle des droits + validation"];
+c->d[label="Requête SQL préparée"];
+d->c[label="Résultat / confirmation"];
+c->b[label="Données à afficher"];
+b->a[label="Page mise à jour / message"];
+}

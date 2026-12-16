@@ -1,0 +1,55 @@
+@startuml MCD_Gestion_Pharmacie
+hide methods
+skinparam classAttributeIconSize 0
+entity "UTILISATEUR" as U {
+ *id_utilisateur : BIGINT <<PK>>
+ --
+ nom : VARCHAR
+ prenom : VARCHAR
+ login : VARCHAR <<UQ>>
+ mot_de_passe : VARCHAR
+ role : ENUM
+ id_pharmacie : BIGINT <<FK, agent>>
+}
+entity "PHARMACIE" as P {
+ *id_pharmacie : BIGINT <<PK>>
+ --
+ nom : VARCHAR
+ adresse : VARCHAR
+ telephone : VARCHAR
+ id_proprietaire : BIGINT <<FK>>
+}
+entity "CATEGORIE" as C {
+ *id_categorie : BIGINT <<PK>>
+ --
+ libelle : VARCHAR
+}
+entity "MEDICAMENT" as M {
+ *id_medicament : BIGINT <<PK>>
+ --
+ libelle : VARCHAR
+ prix : DECIMAL
+ id_categorie : BIGINT <<FK>>
+}
+entity "STOCK" as S {
+ *id_pharmacie : BIGINT <<PK,FK>>
+ *id_medicament : BIGINT <<PK,FK>>
+ --
+ quantite : INTEGER
+}
+entity "GARDE" as G {
+ *id_garde : BIGINT <<PK>>
+ --
+ date_debut : DATE
+ date_fin : DATE
+ id_pharmacie : BIGINT <<FK>>
+ id_administrateur : BIGINT <<FK>>
+}
+U ||--|{ P : possède (propriétaire)
+P ||--o{ U : emploie (agents)
+C ||--o{ M : catégorise
+P ||--o{ S : stocke
+M ||--o{ S : est stocké
+P ||--o{ G : est de garde
+U ||--o{ G : publie (administrateur)
+@enduml

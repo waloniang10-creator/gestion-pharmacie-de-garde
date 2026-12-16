@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, splines=ortho, nodesep=.55, ranksep=.8, bgcolor="white", label="MCD — Gestion des pharmacies de garde", labelloc=t, fontsize=22, fontname="Arial"];
+node [shape=record, style="rounded,filled", fillcolor="#eef6f7", color="#087f75", fontname="Arial", fontsize=10, margin=".12"];
+edge [fontname="Arial", fontsize=9, color="#31445b", arrowsize=.8];
+U [label="{UTILISATEUR|PK id_utilisateur\\lnom, prenom\\llogin (unique)\\lmot_de_passe\\lrole\\lid_pharmacie (agent, FK)\\l}"];
+P [label="{PHARMACIE|PK id_pharmacie\\lnom, adresse, telephone\\lFK id_proprietaire\\l}"];
+C [label="{CATEGORIE|PK id_categorie\\llibelle (unique)\\l}"];
+M [label="{MEDICAMENT|PK id_medicament\\llibelle, prix\\lFK id_categorie\\l}"];
+S [label="{STOCK|PK/FK id_pharmacie\\lPK/FK id_medicament\\lquantite, mis_a_jour\\l}"];
+G [label="{GARDE|PK id_garde\\ldate_debut, date_fin\\lFK id_pharmacie\\lFK id_administrateur\\l}"];
+U -> P [label="propriétaire 1 — 1..*"];
+P -> U [label="emploie 1 — 0..* agents"];
+C -> M [label="catégorise 1 — 0..*"];
+P -> S [label="stocke 1 — 0..*"];
+M -> S [label="est stocké 1 — 0..*"];
+P -> G [label="est de garde 1 — 0..*"];
+U -> G [label="publie 1 — 0..*"];
+}

@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", label="UML — Diagramme de classes", labelloc=t, fontsize=22, fontname="Arial", nodesep=.5, ranksep=.7];
+node [shape=record,style="rounded,filled",fillcolor="#eef6f7",color="#087f75",fontname="Arial",fontsize=9];
+edge [fontname="Arial",fontsize=9,color="#31445b"];
+U [label="{Utilisateur|idUtilisateur\\lnom, prenom\\llogin, motDePasse\\lrole: Role\\l|authentifier()\\l}"];
+P [label="{Pharmacie|idPharmacie\\lnom, adresse, telephone\\l|ajouter()\\lrechercher()\\l}"];
+C [label="{Categorie|idCategorie\\llibelle\\l}"];
+M [label="{Medicament|idMedicament\\llibelle, prix\\l}"];
+S [label="{Stock|quantite\\l|mettreAJour()\\lconsulter()\\l}"];
+G [label="{Garde|idGarde\\ldateDebut, dateFin\\l|publier()\\l}"];
+U -> P [label="propriétaire 1 / 1..*"];
+P -> U [label="agents 1 / 0..*"];
+C -> M [label="1 / 0..*"];
+P -> S [label="1 / 0..*"];
+M -> S [label="1 / 0..*"];
+P -> G [label="1 / 0..*"];
+U -> G [label="administrateur 1 / 0..*"];
+}

@@ -1,0 +1,1 @@
+Les pages chargent app/functions.php puis appellent layout_start() et layout_end().
